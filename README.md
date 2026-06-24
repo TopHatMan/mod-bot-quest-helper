@@ -1,40 +1,35 @@
-# mod-bot-quest-helper v0.1
+# mod-bot-quest-helper v0.3 review/fix build
 
 No-CMake AzerothCore module.
 
-## Purpose
+## Safe parts
 
-Safe quest-log control for online playerbots/alts you are allowed to manage.
+- `.botq target log`
+- `.botq target abandon <questId> confirm`
+- `.botq target abandon all confirm`
+- `.botq npc list`
+- `.botq npc accept <questId>`
+- `.botq npc turnin <questId> [rewardIndex]`
 
-## Commands
+## Object parts
 
-```text
-.botq
-.botq bots
-.botq target log
-.botq target abandon <questId> confirm
-.botq target abandon all confirm
-.botq npc list
-.botq npc accept <questId>
-.botq npc turnin <questId> [rewardIndex]
-```
+There are two object approaches:
 
-## No-cheat rules
+1. Safer playerbot bridge commands:
+   - `.botq loot setup [distance]`
+   - `.botq loot survey`
+   - `.botq loot objects [distance]`
+   - `.botq loot all [distance]`
+   These only suggest/run normal playerbot chat commands such as `collect objects distance:20` and `survey`.
 
-- Same-account only by default.
-- NPC actions require a real targeted NPC.
-- Bot must be near the NPC.
-- Accept checks that the NPC actually starts the quest in `creature_queststarter`.
-- Turn-in checks that the NPC actually ends the quest in `creature_questender`.
-- Turn-in only rewards quests already complete on the bot.
-- No magic quest completion.
+2. Experimental direct gameobject use:
+   - `.botq go info [guidLow]`
+   - `.botq go use [guidLow]`
+   - `.botq go loot [guidLow]`
+   This calls `GameObject::Use(bot)` and then tries normal loot packet handlers if a loot window opens. It may not work on every quest object type.
 
-## Install
+## v0.3 changes
 
-Copy folder to:
-
-```text
-Z:\ac\modules\mod-bot-quest-helper
-```
-
-No `CMakeLists.txt` is included.
+- Explicit bot-to-object distance check.
+- Adds `BOTQ:GO:RESULT` so the addon reports whether a loot window actually opened and how many slots were attempted.
+- Pairs with addon v0.3, which exposes the playerbot loot bridge buttons and “Run Last Suggestion.”

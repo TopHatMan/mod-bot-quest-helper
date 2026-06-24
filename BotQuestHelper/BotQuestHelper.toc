@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Bot Quest Helper
+## Notes: UI bridge for AzerothCore mod-bot-quest-helper (.botq). Quest log, NPC quest, and direct gameobject use/loot helpers.
+## Author: Nick + ChatGPT
+## Version: 0.4-los-review
+## SavedVariables: BotQuestHelperDB
+BotQuestHelper.lua

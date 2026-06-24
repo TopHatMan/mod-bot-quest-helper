@@ -1,0 +1,43 @@
+DELETE FROM `command`
+WHERE `name` IN (
+  'botq',
+  'botq bots',
+  'botq target log',
+  'botq target abandon',
+  'botq target abandon all',
+  'botq npc list',
+  'botq npc accept',
+  'botq npc turnin',
+  'botq loot help',
+  'botq loot setup',
+  'botq loot survey',
+  'botq loot corpse',
+  'botq loot objects',
+  'botq loot all',
+  'botq loot target',
+  'botq go help',
+  'botq go info',
+  'botq go use',
+  'botq go loot'
+);
+
+INSERT INTO `command` (`name`, `security`, `help`) VALUES
+('botq', 0, 'Syntax: .botq help\r\nBot Quest Helper root command.'),
+('botq bots', 0, 'Syntax: .botq bots\r\nLists manageable grouped online bots/alts.'),
+('botq target log', 0, 'Syntax: .botq target log\r\nShows the selected/remembered bot quest log.'),
+('botq target abandon', 0, 'Syntax: .botq target abandon <questId> confirm\r\nAbandons one quest from the selected/remembered bot.'),
+('botq target abandon all', 0, 'Syntax: .botq target abandon all confirm\r\nAbandons all quests from the selected/remembered bot.'),
+('botq npc list', 0, 'Syntax: .botq npc list\r\nLists quests the targeted NPC can start/end for the remembered bot.'),
+('botq npc accept', 0, 'Syntax: .botq npc accept <questId>\r\nMakes the remembered bot accept an eligible quest from the targeted NPC.'),
+('botq npc turnin', 0, 'Syntax: .botq npc turnin <questId> [rewardIndex]\r\nTurns in a completed bot quest to the targeted NPC.'),
+('botq loot help', 0, 'Syntax: .botq loot help\r\nShows Phase 2A loot-control bridge commands.'),
+('botq loot setup', 0, 'Syntax: .botq loot setup [distance]\r\nPrepares playerbot collect loot/quest/object command suggestions for the remembered bot.'),
+('botq loot survey', 0, 'Syntax: .botq loot survey\r\nPrepares playerbot survey command suggestions for gameobject detection.'),
+('botq loot corpse', 0, 'Syntax: .botq loot corpse [distance]\r\nPrepares playerbot corpse-loot collection command suggestions.'),
+('botq loot objects', 0, 'Syntax: .botq loot objects [distance]\r\nPrepares playerbot object collection/survey command suggestions.'),
+('botq loot all', 0, 'Syntax: .botq loot all [distance]\r\nPrepares corpse and object collection command suggestions.'),
+('botq loot target', 0, 'Syntax: .botq loot target [distance]\r\nTarget a dead creature corpse; reports it to the addon protocol and prepares corpse-loot collection command suggestions.'),
+('botq go help', 0, 'Syntax: .botq go help\r\nShows direct gameobject helper commands.'),
+('botq go info', 0, 'Syntax: .botq go info [guidLow]\r\nShows nearest or specified loaded gameobject info.'),
+('botq go use', 0, 'Syntax: .botq go use [guidLow]\r\nMakes the remembered bot use the nearest or specified gameobject through normal core GameObject::Use checks.'),
+('botq go loot', 0, 'Syntax: .botq go loot [guidLow]\r\nMakes the remembered bot use the nearest or specified gameobject and autoloots opened loot through normal core loot handlers.');

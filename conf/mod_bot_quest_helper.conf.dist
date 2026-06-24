@@ -1,0 +1,23 @@
+# Bot Quest Helper
+# Enable module commands/protocol output.
+BotQuestHelper.Enable = 1
+
+# Require the target bot/alt to be on the same account as the manager.
+BotQuestHelper.RequireSameAccount = 1
+
+# Allow GM/security accounts to bypass same-account checks.
+BotQuestHelper.GMBypass = 1
+
+# If enabled, target must have a bot session flag.
+# Leave off if your controlled alts/playerbots do not expose IsBot() cleanly.
+BotQuestHelper.RequireTargetIsBot = 0
+
+# Distance required for bot/NPC quest accept/turnin helper checks.
+BotQuestHelper.RequiredNpcDistance = 8.0
+
+# Phase 2A default playerbot collect/survey distance used by .botq loot commands.
+# Clamped in code to 5-100.
+BotQuestHelper.DefaultCollectDistance = 20
+
+# Direct gameobject use/autoloot max helper distance. Bot must still satisfy core interaction checks.
+BotQuestHelper.GameObjectLootDistance = 10.0
