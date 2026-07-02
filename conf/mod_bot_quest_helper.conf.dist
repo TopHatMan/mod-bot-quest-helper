@@ -1,3 +1,4 @@
+[worldserver]
 # Bot Quest Helper
 # Enable module commands/protocol output.
 BotQuestHelper.Enable = 1

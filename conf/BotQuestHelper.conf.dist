@@ -1,9 +1,0 @@
-# Bot Quest Helper
-
-BotQuestHelper.Enable = 1
-BotQuestHelper.RequireSameAccount = 1
-BotQuestHelper.GMBypass = 1
-BotQuestHelper.RequireTargetIsBot = 0
-BotQuestHelper.RequiredNpcDistance = 8.0
-BotQuestHelper.DefaultCollectDistance = 20
-BotQuestHelper.GameObjectLootDistance = 10.0
