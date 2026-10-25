@@ -175,7 +175,7 @@ namespace BotQuestHelper
             return false;
         }
 
-        if (g_requireTargetIsBot && !target->GetSession()->IsBot())
+        if (g_requireTargetIsBot && !target->GetSession()->IsHeadless())
         {
             reason = "Target is not marked as a bot.";
             return false;
